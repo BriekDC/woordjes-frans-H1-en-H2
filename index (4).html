@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franse woordjes oefenen</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#4169e1;--line:#e5e9f2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#172b4d;color:white;padding:28px 18px 24px}header .wrap,main{max-width:980px;margin:auto}h1{margin:0;font-size:clamp(25px,5vw,36px)}header p{margin:7px 0 0;color:#d9e3ff}
+main{padding:20px 16px 50px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:#e8edff;color:#203b86;font-weight:650;cursor:pointer}
+button.active,.primary{background:var(--blue);color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #172b4d0a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.small{color:var(--muted);font-size:14px}.big{font-size:clamp(25px,5vw,36px);font-weight:750;margin:20px 0;text-align:center;overflow-wrap:anywhere}
+.answer{font-size:24px;text-align:center;color:var(--blue);font-weight:700;margin:14px 0}
+.cardface{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;background:#f8faff;border:1px solid var(--line);border-radius:16px}
+select,input{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink)}
+input{min-width:190px;flex:1}.progress{height:8px;background:#e8ecf5;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:13px}
+.hidden{display:none}.stat{font-weight:750;font-size:22px}.pill{font-size:12px;background:#edf1ff;color:#3954a3;padding:4px 9px;border-radius:20px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+@media(max-width:600px){.panel{padding:15px}.big{font-size:27px}td,th{padding:8px;font-size:14px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>🇫🇷 Franse woordjes oefenen</h1><p>H1 + H2 samen · Nederlands → Frans · grammatica apart</p></div></header>
+<main>
+<div class="tabs">
+<button class="active" data-tab="cards">Flashcards</button><button data-tab="quiz">Test jezelf</button><button data-tab="list">Woordenlijst</button><button data-tab="grammar">Grammatica</button>
+</div>
+<section id="cards" class="panel">
+<div class="row between"><div><span class="pill">Nederlands → Frans</span><p class="small" id="cardCount"></p></div><label class="small">Onderdeel <select id="category"><option value="all">Alles samen</option><option value="vocab">H1 + H2 woordenschat</option><option value="numbers">Getallen</option><option value="punct">Leestekens</option><option value="alphabet">Alfabet</option><option value="sound">Klank [e]</option></select></label></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="cardface"><div class="small" id="position">Kaart 1</div><div class="big" id="front">de regenjas</div><div id="back" class="answer hidden"></div><button class="primary" id="reveal">Toon Frans</button></div>
+<div class="row between" style="margin-top:14px"><button id="prev">← Vorige</button><button id="shuffle">Schudden</button><button id="next">Volgende →</button></div>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="row between"><div><h2>Test jezelf</h2><p class="small">Typ de Franse vertaling. Accenten mag je gewoon gebruiken.</p></div><div class="stat" id="score">0 juist</div></div>
+<div class="cardface"><div class="small" id="qnum"></div><div class="big" id="question"></div><input id="guess" placeholder="Typ het Franse woord..." autocomplete="off"><div id="feedback" class="small" style="margin-top:10px"></div></div>
+<div class="row" style="margin-top:14px"><button class="primary" id="check">Controleer</button><button id="another">Volgende vraag</button><button id="reset">Opnieuw</button></div>
+</section>
+<section id="list" class="panel hidden">
+<div class="row between"><div><h2>Woordenlijst</h2><p class="small" id="listCount"></p></div><input id="search" placeholder="Zoek een woord..."></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Nederlands</th><th>Frans</th></tr></thead><tbody id="wordRows"></tbody></table></div>
+</section>
+<section id="grammar" class="panel hidden">
+<h2>Grammatica (apart van de woordjes)</h2>
+<h3>1. Lidwoorden</h3>
+<ul><li><b>Bepaald:</b> le, la, l’, les — de/het. Gebruik dit ook na aimer, adorer en détester: <i>J’aime le chocolat.</i></li><li><b>Onbepaald:</b> un, une, des — een/meervoud.</li><li><b>Samengetrokken:</b> à + le = au; à + les = aux; de + le = du; de + les = des.</li><li><b>Deelaangevend:</b> du, de la, de l’ — een niet-telbare hoeveelheid.</li></ul>
+<h3>2. Partitief en ontkenning</h3>
+<p>Na een hoeveelheid gebruik je <b>de / d’</b>: <i>un verre de lait</i>. Na een ontkenning veranderen onbepaalde en partitieve lidwoorden meestal in <b>de / d’</b>: <i>Je ne bois pas d’eau.</i> Na <i>être</i> verandert het lidwoord niet.</p>
+<h3>3. Futur simple</h3>
+<p>Gebruik de futur simple voor iets in de toekomst. De uitgangen zijn <b>-ai, -as, -a, -ons, -ez, -ont</b>.</p>
+<ul><li>Werkwoorden op -ER en -IR: infinitief + uitgang — <i>je jouerai, nous finirons</i>.</li><li>Werkwoorden op -RE: infinitief zonder de laatste e + uitgang — <i>je vendrai</i>.</li><li>Onregelmatige stammen: <b>aller → ir-</b>, <b>avoir → aur-</b>, <b>être → ser-</b>, <b>faire → fer-</b>, <b>savoir → saur-</b>, <b>devoir → devr-</b>, <b>recevoir → recevr-</b>, <b>pleuvoir → pleuvr-</b>, <b>courir → courr-</b>, <b>envoyer → enverr-</b>, <b>pouvoir → pourr-</b>, <b>voir → verr-</b>, <b>tenir → tiendr-</b>, <b>venir → viendr-</b>, <b>vouloir → voudr-</b>, <b>falloir → faudr-</b>.</li></ul>
+</section>
+<p class="small" style="text-align:center">Tip: oefen eerst de flashcards en test jezelf daarna.</p>
+</main>
+<script>
+const vocabRaw = `de regenjas	l’anorak
+de herfst	l’automne
+de sneaker	la basket
+de doos	la boîte
+de muts	le bonnet
+de mist	le brouillard
+de pet	la casquette
+de sok	la chaussette
+de airco	la clim(atisa-tion)
+de kust	la côte
+de graad	le degré
+het water	l’eau
+de sjaal	l’écharpe
+de opklaring	l’éclaircie
+het oosten	l’est
+de zomer	l’été
+de handschoen	le gant
+de drinkfles	la gourde
+de hagel	la grêle
+de winter	l’hiver
+de joggingbroek	le jogging
+de regenjas	le K-Way
+de zonnebril	les lunettes de soleil
+de zee	la mer
+het weerbericht	la météo
+de natuur	la nature
+de sneeuw	la neige
+het noorden	le nord
+de wolk	le nuage
+het onweer	l’orage
+het westen	l’ouest
+de skibroek	le pantalon de ski
+de paraplu	le parapluie
+het strand	la plage
+de regen	la pluie
+de lente	le printemps
+de short	le short
+de zon	le soleil
+de onderpull	le sous-pull
+het zuiden	le sud
+het T-shirt	le tee-shirt
+de temperatuur	la température
+het weer	le temps
+de wind	le vent
+aankondigen	annoncer
+vriezen	geler
+hagelen	grêler
+sneeuwen	neiger
+regenen	pleuvoir
+buiten	dehors
+daar/ginds	là-bas
+dat is niet hetzelfde	ce n’est pas la même chose
+het is warm (weer)	il fait chaud
+het (gerecht) is warm	c’est chaud
+in de zomer	en été
+in de herfst	en automne
+in de winter	en hiver
+in de lente	au printemps
+de actie	l’action
+het toestel	l’appareil
+de refter	la cantine
+de verwarming	le chauffage
+het afval	les déchets
+de verpakking	l’emballage
+de energie	l’énergie
+het milieu	l’environnement
+het gebaar/de daad	le geste
+de planeet	la planète
+de vuilnisbak	la poubelle
+de kraan	le robinet
+aanzetten	allumer
+verhogen	augmenter
+aansluiten	brancher
+verwarmen	chauffer
+verzamelen	collecter
+verbruiken	consommer
+loskoppelen	débrancher
+verlagen/verminderen	diminuer
+besparen	économiser
+verpakken/inpakken	emballer
+uitdoen/afzetten/doven	éteindre
+voorkomen/vermijden	éviter
+dichtdoen	fermer
+weggooien	jeter
+beschermen	protéger
+oprapen	ramasser
+recycleren	recycler
+respecteren	respecter
+redden	sauver
+zich verplaatsen	se déplacer
+sorteren	trier
+milieuvriendelijk	écolo(gique)
+zuinig	économique
+herbruikbaar	réutilisable
+biologisch	bio
+metalen	en métal
+in slaapstand	en mode veille
+plastic	en plastique
+vegetariër zijn	être végétarien(ne)
+seizoensfruit	des fruits de saison
+biologisch eten	manger bio
+het ongeval	l’accident (m)
+de blaar	l’ampoule (f)
+de keelontsteking	l’angine (f)
+de pijnstiller	l’antidouleur (m)
+het verband	le bandage
+de blauwe plek	le bleu
+de buil	la bosse
+de brandwonde	la brûlure
+het pilletje	le comprimé
+de snijwonde	la coupure
+de verzwikking	l’entorse (f)
+het algemeen onderzoek	l’examen général (m)
+de breuk	la fracture
+het ziekenhuis	l’hôpital (m)
+het gips	le plâtre
+de pil	la pilule
+de zalf	la pommade
+de neusbloeding	le saignement de nez
+de pleister	le sparadrap
+het virus	le virus
+het hoofd	la tête
+de tand	la dent
+de mond	la bouche
+de keel	la gorge
+het oor	l’oreille (f)
+de schouder	l’épaule (f)
+de arm	le bras
+de knie	le genou
+de enkel	la cheville
+het been	la jambe
+de voet	le pied
+een verkoudheid oplopen	attraper un rhume
+koorts hebben	avoir de la fièvre
+eruitzien	avoir l’air
+een geblokkeerde rug hebben	avoir le dos bloqué
+een gebroken been hebben	avoir la jambe cassée
+pijn hebben (aan)	avoir mal (à)
+vaststellen	constater
+ontsmetten	désinfecter
+in topvorm zijn	être en pleine forme
+moe zijn	être fatigué(e)
+ziek zijn	être malade
+onderzoeken	examiner
+een verband aanbrengen	mettre un bandage
+zalf aanbrengen	mettre de la pommade
+een bloedneus hebben	saigner du nez
+zich verwonden	se blesser
+zich snijden	se couper
+uitrusten	se reposer
+zich goed voelen	se sentir bien
+zich zwak voelen	se sentir faible
+hoesten	tousser
+bleek	pâle
+het oog/de ogen	l’œil / les yeux (m)
+de buik	le ventre
+de neus	le nez
+de hand	la main
+de rug	le dos
+de kruk	la béquille
+de verwonding	la blessure
+het ontsmettingsmiddel	le désinfectant
+het schrammetje	l’égratignure (f)
+de pleister	le pansement
+de prik	la piqûre
+de muggenbeet	la piqûre de moustique
+de (open) wonde	la plaie
+de operatiezaal	la salle d’opération
+de MUG	le SAMU
+de spoedgevallen	les urgences (f)
+onderzoeken	ausculter
+pijnen hebben	avoir des douleurs
+zich misselijk voelen	avoir des nausées
+zich draaierig voelen	avoir des vertiges
+de griep hebben	avoir la grippe
+zich draaierig voelen	avoir la tête qui tourne
+een verstopte neus hebben	avoir le nez bouché
+een ernstige verwonding oplopen	avoir une blessure grave
+een breuk hebben	avoir une fracture
+röntgenfoto’s laten maken	passer des radios
+gezwollen	gonflé(e)
+de bloeddruk nemen	prendre la tension
+voorschrijven	prescrire
+flauwvallen	s’évanouir
+iets breken / zijn been breken	se casser quelque chose / la jambe
+zich pijn doen	se faire mal
+zijn enkel verzwikken	se fouler la cheville
+flauwvallen	tomber dans les pommes
+overgeven	vomir`;
+const extraRaw = `0	zéro
+1	un
+2	deux
+3	trois
+4	quatre
+5	cinq
+6	six
+7	sept
+8	huit
+9	neuf
+10	dix
+11	onze
+12	douze
+13	treize
+14	quatorze
+15	quinze
+16	seize
+17	dix-sept
+18	dix-huit
+19	dix-neuf
+22	vingt-deux
+33	trente-trois
+44	quarante-quatre
+55	cinquante-cinq
+66	soixante-six
+77	septante-sept
+80	quatre-vingts
+88	quatre-vingt-huit
+99	nonante-neuf
+100	cent
+200	deux-cents
+300	trois-cents
+400	quatre-cents
+500	cinq-cents
+600	six-cents
+700	sept-cents
+800	huit-cents
+900	neuf-cents
+1000	mille
+2000	deux-mille
+3000	trois-mille
+4000	quatre-mille
+5000	cinq-mille
+6000	six-mille
+7000	sept-mille
+8000	huit-mille
+9000	neuf-mille
+10 000	dix-mille
+20 000	vingt-mille
+30 000	trente-mille
+40 000	quarante-mille
+50 000	cinquante-mille
+60 000	soixante-mille
+70 000	septante-mille
+80 000	quatre-vingt-mille
+90 000	nonante-mille
+100 000	cent-mille
+21	vingt-et-un
+31	trente-et-un
+41	quarante-et-un
+81	quatre-vingt-un
+101	cent-un
+1001	mille-un
+1 000 000	un million
+8 000 000	huit millions
+150000	cent-cinquante-mille
+270890	deux-cent-septante-mille-huit-cent-nonante
+580488	cinq-cent-quatre-vingt-mille-quatre-cent-quatre-vingt-huit
+920313	neuf-cent-vingt-mille-trois-cent-treize
+accent aigu	un accent aigu
+accent grave	un accent grave
+accent circonflexe	un accent circonflexe
+tréma	un tréma
+cédille	une cédille
+tilde	un tilde
+trait d’union	un trait d’union
+apostrophe	une apostrophe
+punt	un point
+vraagteken	un point d’interrogation
+uitroepteken	un point d’exclamation
+komma	une virgule
+puntkomma	un point-virgule
+streepje	un tiret
+dubbele punt	deux-points
+beletselteken	des points de suspension
+haakje	une parenthèse
+vierkante haak	 un crochet
+aanhalingsteken	un guillemet
+apenstaartje	une arobase
+hekje	un mot-dièse
+underscore	un tiret bas
+schuine streep	une barre oblique
+ampersand	une esperluette
+asterisk	un astérisque
+a	a
+b	b
+c	c
+d	d
+e	e [euh]
+f	f
+g	g [gé]
+h	h [ash]
+i	i
+j	j [ji]
+k	k
+l	l
+m	m
+n	n
+o	o
+p	p
+q	q
+r	r [èr]
+s	s
+t	t
+u	u
+v	v
+w	w [double v]
+x	x
+y	y [i grec]
+z	z [zed]
+ai	j’ai
+er	jouer
+ez	vous aimez
+é	André, René
+et	et
+le pied	il/elle s’assied`;
+function parse(raw,cat){return raw.trim().split('\n').map(line=>{let i=line.indexOf('\t');return i<0?null:{nl:line.slice(0,i).trim(),fr:line.slice(i+1).trim(),cat}}).filter(x=>x&&x.nl&&x.fr)}
+const all=[...parse(vocabRaw,'vocab'),...parse(extraRaw,'extra')];
+const groups={numbers:parse(extraRaw,'extra').slice(0,69),punct:parse(extraRaw,'extra').slice(69,94),alphabet:parse(extraRaw,'extra').slice(94,120),sound:parse(extraRaw,'extra').slice(120)};
+function getCards(){let c=document.querySelector('#category').value;if(c==='all')return all;if(c==='vocab')return parse(vocabRaw,'vocab');return groups[c]||all}
+let cards=getCards(),idx=0,shown=false;
+const $=s=>document.querySelector(s);
+function draw(){if(!cards.length)return;idx=(idx+cards.length)%cards.length;$('#front').textContent=cards[idx].nl;$('#back').textContent=cards[idx].fr;$('#back').classList.toggle('hidden',!shown);$('#reveal').textContent=shown?'Verberg Frans':'Toon Frans';$('#position').textContent=`Kaart ${idx+1} van ${cards.length}`;$('#cardCount').textContent=`${cards.length} kaartjes`;$('#bar').style.width=((idx+1)/cards.length*100)+'%'}
+$('#reveal').onclick=()=>{shown=!shown;draw()};$('#prev').onclick=()=>{idx--;shown=false;draw()};$('#next').onclick=()=>{idx++;shown=false;draw()};
+$('#shuffle').onclick=()=>{cards.sort(()=>Math.random()-.5);idx=0;shown=false;draw()};
+$('#category').onchange=()=>{cards=getCards();idx=0;shown=false;draw()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['cards','quiz','list','grammar'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='list')renderList()});
+let quizCards=[],q=0,correct=0,done=false;
+function newQuiz(){quizCards=parse(vocabRaw,'vocab').sort(()=>Math.random()-.5);q=0;correct=0;done=false;$('#score').textContent='0 juist';ask()}
+function ask(){if(q>=quizCards.length){$('#question').textContent='Klaar!';$('#qnum').textContent=`Je had ${correct} van de quiz goed.`;$('#guess').classList.add('hidden');$('#feedback').textContent='Klik op Opnieuw om opnieuw te oefenen.';return}done=false;$('#guess').classList.remove('hidden');$('#guess').value='';$('#feedback').textContent='';$('#question').textContent=quizCards[q].nl;$('#qnum').textContent=`Vraag ${q+1} van ${quizCards.length}`;$('#guess').focus()}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?]/g,'').trim()}
+$('#check').onclick=()=>{if(done||q>=quizCards.length)return;let ok=norm($('#guess').value)===norm(quizCards[q].fr);done=true;if(ok){correct++;$('#feedback').textContent='Goed gedaan! ✓'}else{$('#feedback').textContent='Nog niet juist. Antwoord: '+quizCards[q].fr}$('#score').textContent=correct+' juist'};
+$('#another').onclick=()=>{if(q<quizCards.length){q++;ask()}};$('#reset').onclick=newQuiz;$('#guess').addEventListener('keydown',e=>{if(e.key==='Enter')$('#check').click()});
+function renderList(){let term=norm($('#search').value);let rows=all.filter(x=>norm(x.nl+' '+x.fr).includes(term));$('#listCount').textContent=rows.length+' woorden/kaartjes';$('#wordRows').innerHTML=rows.map(x=>`<tr><td>${escapeHtml(x.nl)}</td><td>${escapeHtml(x.fr)}</td></tr>`).join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#search').oninput=renderList;
+draw();newQuiz();
+</script></body></html>
